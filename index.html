@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+    color:white;
+    overflow:hidden;
+}
+
+.container {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+button {
+    padding:15px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:15px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yesBtn { background:#28a745; }
+#noBtn { background:#222; position:absolute; }
+
+.hidden { display:none; }
+
+img {
+    max-width:250px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.heart {
+    position:fixed;
+    font-size:20px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float {
+    from { transform:translateY(100vh); }
+    to { transform:translateY(-10vh); opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="container">
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 💔</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="container hidden">
+
+<h1>You said YES 😭❤️</h1>
+
+<h3>Upload your photo:</h3>
+<input type="file" id="photoUpload" accept="image/*">
+
+<img id="preview" class="hidden">
+
+<h3>Upload your song:</h3>
+<input type="file" id="musicUpload" accept="audio/*">
+
+<audio id="musicPlayer" controls class="hidden"></audio>
+
+</div>
+
+<script>
+
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+
+let page1 = document.getElementById("page1");
+let page2 = document.getElementById("page2");
+
+let size = 20;
+
+// YES CLICK
+yesBtn.onclick = function(){
+
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+
+    startHearts(https://open.spotify.com/track/60F6pgM6H6miNr5AmjxwjL?si=s7wc2-IYSPyYXzMxEnNcOA);
+
+}
+
+// NO CLICK → YES grows
+noBtn.onclick = function(){
+
+    size += 12;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.transform = "scale(" + (size/20) + ")";
+
+}
+
+// NO button runs away
+document.addEventListener("mousemove",(e)=>{
+
+    let rect = noBtn.getBoundingClientRect();
+
+    if(Math.abs(e.clientX-rect.left)<100 && Math.abs(e.clientY-rect.top)<100){
+
+        noBtn.style.left = Math.random()*80+"vw";
+        noBtn.style.top = Math.random()*80+"vh";
+
+    }
+
+})
+
+// PHOTO UPLOAD
+document.getElementById("photoUpload").onchange = function(event){
+
+    let file = event.target.files[0];
+    let preview = document.getElementById("preview");
+
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+
+}
+
+// MUSIC UPLOAD
+document.getElementById("musicUpload").onchange = function(event){
+
+    let file = event.target.files[0];
+    let player = document.getElementById("musicPlayer");
+
+    player.src = URL.createObjectURL(file);
+    player.classList.remove("hidden");
+    player.play();
+
+}
+
+// floating hearts
+function startHearts(){
+
+    setInterval(()=>{
+
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>he
